@@ -1,0 +1,73 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.55;
+  color: #242323;
+  background: #faf7ef;
+  --accent: #b8341d;
+  --line: #d7d1c5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.site-nav, main {
+  width: min(100% - 3rem, 72rem);
+  margin-inline: auto;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 650;
+}
+
+main { padding-block: clamp(2.5rem, 8vw, 7rem); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1.04; letter-spacing: -.06em; }
+h2 { font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -.03em; }
+h3 { font-size: 1.25rem; }
+
+.intro { margin-bottom: clamp(3rem, 10vw, 8rem); }
+.intro span, .card span { color: var(--accent); }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.card {
+  display: grid;
+  gap: .75rem;
+  align-content: start;
+  min-height: 11rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.card:hover { border-color: var(--accent); }
+.card span { justify-self: end; font-size: 1.5rem; }
+.lead { font-size: 1.25rem; margin-top: 1.25rem; }
+.case { max-width: 46rem; }
+.case section { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.5rem; }
+.case section p { margin-top: .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.editor { max-width: 40rem; }
+.editor > p { margin-block: 1rem 2rem; }
+.editor form, .editor label { display: grid; gap: .5rem; }
+.editor form { gap: 1.25rem; }
+.editor input, .editor textarea, .editor button {
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  font: inherit;
+}
+.editor textarea { resize: vertical; }
+.editor button { justify-self: start; color: white; background: var(--accent); cursor: pointer; }
